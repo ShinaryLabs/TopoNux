@@ -710,6 +710,25 @@ pour :
 Ne pas imposer une nouvelle architecture si le projet dispose déjà d'une
 organisation pertinente. Faire évoluer l'existant progressivement.
 
+### 19.3 Site vitrine et image sociale
+
+Le site public (`site/`, publié sur GitHub Pages) et l'image de
+prévisualisation sociale (`docs/social/social-preview.html`) suivent ce
+référentiel :
+
+-   `site/style.css` reprend à l'identique les tokens de
+    `src/toponux/web/style.css` (palette, espacements, rayons, polices).
+    Toute modification d'un token doit être répercutée dans les deux
+    fichiers.
+-   Mêmes variantes de boutons (primaire, secondaire) que l'application.
+-   Aucune police, aucun script ni aucune feuille de style chargés depuis
+    le réseau ; aucun traceur.
+-   Les captures affichées sont celles de `docs/screenshots/` (données
+    fictives) ; ne pas en dupliquer de copie dans `site/`.
+-   L'image sociale mesure 1280×640 px, sur fond `color-brand-900`, avec
+    le pictogramme de `site/favicon.svg`. Le motif de grille discret est
+    la seule exception décorative tolérée, limitée à ce visuel.
+
 ------------------------------------------------------------------------
 
 ## 20. Règles de cohérence entre les pages

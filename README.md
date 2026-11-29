@@ -2,6 +2,8 @@
 
 Toponux is a local Linux tool that maps the network configuration in **read-only** mode.
 
+Website: https://shinarylabs.github.io/TopoNux/
+
 ## Screenshots
 
 All screenshots show fictitious demo data (documentation address ranges).
@@ -153,6 +155,17 @@ The **Network tools** tab offers a bounded ping, a traceroute/tracepath and a TC
 The TCP test reports the result actually observed; it does not claim to identify the responsible firewall rule on its own. A timeout may have several causes. The traceroute uses `tracepath` when available, otherwise `traceroute`.
 
 The **IPv6 address inspector** is different: it parses one IPv6 address locally with Python's `ipaddress` module. It reports the address type, scope, optional prefix and the important header flags. It sends no packet and contacts no remote host.
+
+## Website
+
+The project website is a static page in `site/`, published to GitHub Pages by `.github/workflows/pages.yml` on every push to `main` that touches `site/`, `docs/screenshots/` or `docs/social/`. The workflow copies the screenshots and the social preview image next to the page; nothing is built or collected.
+
+The social preview image (`docs/social/social-preview.png`, 1280×640) is rendered from `docs/social/social-preview.html`:
+
+```bash
+chromium --headless --hide-scrollbars --window-size=1280,640 \
+  --screenshot=docs/social/social-preview.png docs/social/social-preview.html
+```
 
 ## License
 

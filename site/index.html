@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toponux – Read-only Linux network topology viewer</title>
+  <meta name="description" content="Toponux maps the network configuration of a Linux machine in read-only mode: interfaces, IPv4/IPv6 routes, neighbours, ports and firewall rules in a local web UI.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Shinary">
+  <meta name="theme-color" content="#1e40af">
+  <!-- Google Search Console: paste the google-site-verification meta tag on the next line. -->
+  <link rel="canonical" href="https://shinarylabs.github.io/TopoNux/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Toponux">
+  <meta property="og:title" content="Toponux – Read-only Linux network topology viewer">
+  <meta property="og:description" content="Map interfaces, routes, neighbours, ports and firewall rules of a Linux machine. Local, read-only, open source.">
+  <meta property="og:url" content="https://shinarylabs.github.io/TopoNux/">
+  <meta property="og:image" content="https://shinarylabs.github.io/TopoNux/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Toponux: read-only Linux network topology viewer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Toponux – Read-only Linux network topology viewer">
+  <meta name="twitter:description" content="Map interfaces, routes, neighbours, ports and firewall rules of a Linux machine. Local, read-only, open source.">
+  <meta name="twitter:image" content="https://shinarylabs.github.io/TopoNux/social-preview.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Toponux",
+    "alternateName": "TopoNux",
+    "description": "Local, read-only Linux network topology viewer: interfaces, IPv4/IPv6 routes, neighbours, sockets and firewall rules.",
+    "url": "https://shinarylabs.github.io/TopoNux/",
+    "image": "https://shinarylabs.github.io/TopoNux/social-preview.png",
+    "screenshot": "https://shinarylabs.github.io/TopoNux/overview.png",
+    "applicationCategory": "DeveloperApplication",
+    "applicationSubCategory": "Network monitoring",
+    "operatingSystem": "Linux",
+    "softwareVersion": "0.3.0",
+    "license": "https://opensource.org/licenses/MIT",
+    "isAccessibleForFree": true,
+    "codeRepository": "https://github.com/ShinaryLabs/TopoNux",
+    "programmingLanguage": "Python",
+    "author": { "@type": "Organization", "name": "Shinary" },
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./" aria-label="Toponux home">
+        <img src="favicon.svg" alt="" width="28" height="28">
+        <span>Toponux</span><span class="byline">by Shinary</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="#features">Features</a>
+        <a href="#install">Install</a>
+        <a href="#security">Security</a>
+        <a class="button button-secondary" href="https://github.com/ShinaryLabs/TopoNux">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Open source · MIT · Linux</p>
+        <h1>See your Linux network configuration. Change nothing.</h1>
+        <p class="lead">
+          Toponux is a local, <strong>read-only</strong> network topology viewer for Linux.
+          It maps interfaces, IPv4 and IPv6 routes, ARP/NDP neighbours, listening ports and
+          firewall rules, then shows them in a web interface served on <code>127.0.0.1</code>.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="#install">Get started</a>
+          <a class="button button-secondary" href="https://github.com/ShinaryLabs/TopoNux">View source on GitHub</a>
+        </div>
+        <figure class="shot shot-hero">
+          <img src="overview.png" width="2160" height="1650"
+               alt="Toponux Overview tab: topology graph of the local machine, its interfaces, bridges, default gateways and neighbours">
+        </figure>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2>What Toponux shows</h2>
+        <p class="section-lead">Every view comes from query-only commands such as <code>ip -j</code>, <code>ss</code> and <code>nft list ruleset</code>.</p>
+        <dl class="feature-list">
+          <div><dt>Overview</dt><dd>Topology graph of the machine, main interfaces, bridges, bonds, VLANs and default gateways.</dd></div>
+          <div><dt>Interfaces</dt><dd>Administrative and operational state, MAC, MTU, IPv4/IPv6 addresses and traffic counters, including veth and DOWN interfaces.</dd></div>
+          <div><dt>Neighbours</dt><dd>ARP and NDP cache grouped by interface and MAC address, with optional vendor names.</dd></div>
+          <div><dt>Ports</dt><dd>TCP/UDP listening sockets and established connections to remote peers.</dd></div>
+          <div><dt>Routing</dt><dd>All IPv4 and IPv6 routes, plus policy routing rules.</dd></div>
+          <div><dt>Firewall</dt><dd>nftables or iptables rules and a rule-flow graph, when permissions allow.</dd></div>
+          <div><dt>Changes</dt><dd>Compare the current snapshot with a baseline saved in your browser.</dd></div>
+          <div><dt>Data sources</dt><dd>The command, fields, permissions and limits behind every dataset.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section section-muted" aria-labelledby="screens-title">
+      <div class="container">
+        <h2 id="screens-title">Screenshots</h2>
+        <p class="section-lead">All screenshots use fictitious demo data from documentation address ranges.</p>
+        <div class="gallery">
+          <figure class="shot">
+            <img src="interfaces.png" width="2160" height="1350" loading="lazy"
+                 alt="Interfaces tab: state, IP addresses, traffic and MTU of each network interface">
+            <figcaption>Interfaces</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="routing.png" width="2160" height="1680" loading="lazy"
+                 alt="Routing tab: IPv4 and IPv6 routes and policy routing rules">
+            <figcaption>Routing</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="firewall.png" width="2160" height="2250" loading="lazy"
+                 alt="Firewall tab: rule flow graph and rules of an nftables table">
+            <figcaption>Firewall</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="principles-title">
+      <div class="container two-col">
+        <div>
+          <h2 id="principles-title">Read-only by design</h2>
+          <ul class="checks">
+            <li>No interface, address, route, DNS or firewall setting is ever modified.</li>
+            <li>Runs as a normal user. Data that needs more privilege is reported as unavailable, never bypassed.</li>
+            <li>A missing tool (<code>nft</code>, <code>bridge</code>, <code>tracepath</code>…) only disables the matching information.</li>
+            <li>No telemetry, no CDN, no web font: everything is served locally.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>Network tools, on demand</h2>
+          <p>
+            Ping, traceroute, TCP connection test and a bounded subnet scan run only when you click them.
+            They send packets but never change local configuration. The IPv6 address inspector works
+            offline with Python's <code>ipaddress</code> module.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" class="section section-muted">
+      <div class="container">
+        <h2>Install and run</h2>
+        <p class="section-lead">Requires Linux, Python 3.10 or later, <code>ip</code> (iproute2) and <code>ss</code>.</p>
+<pre class="code"><code>git clone https://github.com/ShinaryLabs/TopoNux.git
+cd TopoNux
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+toponux</code></pre>
+        <p>Then open <code>http://127.0.0.1:8765</code> if the browser does not open automatically.</p>
+      </div>
+    </section>
+
+    <section id="security" class="section">
+      <div class="container">
+        <h2>Security notes</h2>
+        <ul class="checks">
+          <li>Listens on loopback only by default. Remote listening requires the explicit <code>--allow-remote</code> flag.</li>
+          <li>Host header checks protect against DNS rebinding; cross-origin <code>POST</code> requests are refused.</li>
+          <li>There is no authentication and no TLS: stop the server when you are done, especially when it runs as root.</li>
+          <li>Snapshots and exports contain sensitive data. Review them before sharing.</li>
+        </ul>
+        <p>Read the full details in the <a href="https://github.com/ShinaryLabs/TopoNux#readme">README</a> and <a href="https://github.com/ShinaryLabs/TopoNux/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Toponux by Shinary · MIT License</p>
+      <p><a href="https://github.com/ShinaryLabs/TopoNux">GitHub</a> · <a href="https://github.com/ShinaryLabs/TopoNux/issues">Issues</a></p>
+    </div>
+  </footer>
+</body>
+</html>

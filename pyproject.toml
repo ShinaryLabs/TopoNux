@@ -46,7 +46,8 @@ dev = [
 toponux = "toponux.cli:app"
 
 [project.urls]
-Homepage = "https://github.com/ShinaryLabs/TopoNux"
+Homepage = "https://shinarylabs.github.io/TopoNux/"
+Documentation = "https://github.com/ShinaryLabs/TopoNux#readme"
 Repository = "https://github.com/ShinaryLabs/TopoNux"
 Issues = "https://github.com/ShinaryLabs/TopoNux/issues"
 

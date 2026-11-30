@@ -2,8 +2,6 @@
 
 Toponux is a local Linux tool that maps the network configuration in **read-only** mode.
 
-Website: https://shinarylabs.github.io/TopoNux/
-
 ## Screenshots
 
 All screenshots show fictitious demo data (documentation address ranges).
